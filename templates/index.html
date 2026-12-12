@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12141b">
+    <title>Digital | مساعدك الذكي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v=14">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand-group">
+            <button class="icon-button menu-button" id="openSidebar" type="button"
+                    aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <a class="brand" href="#" aria-label="Digital - الصفحة الرئيسية">Digital</a>
+        </div>
+
+        <button class="daily-limit" id="daily-limit-counter" type="button" aria-label="الحد اليومي: 20 من 20">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            <span>الحد اليومي <b><span id="limit-number">20</span>/20</b></span>
+        </button>
+    </header>
+
+    <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية" aria-hidden="true">
+        <div class="sidebar-heading">
+            <span>القائمة</span>
+            <button class="icon-button close-button" id="closeSidebar" type="button" aria-label="إغلاق القائمة">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item" type="button" data-panel="history">
+                <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                <span>سجل البحث</span>
+            </button>
+            <button class="nav-item" type="button" data-panel="about">
+                <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                <span>حول التطبيق</span>
+            </button>
+        </nav>
+        <p class="sidebar-footnote">ذكاء يساعدك على إنجاز المزيد.</p>
+    </aside>
+
+    <main class="page-content">
+        <section class="welcome" aria-labelledby="welcomeTitle">
+            <div class="logo-glow">
+                <img class="app-logo" src="{{ url_for('static', path='assets/logo.png') }}" alt="شعار Digital">
+            </div>
+            <p class="eyebrow">مساحة أفكارك تبدأ من هنا</p>
+            <h1 id="welcomeTitle">أهلاً بكم</h1>
+            <p class="welcome-copy">ماذا يمكنني أن أساعدك فيه اليوم؟</p>
+        </section>
+
+        <section class="services-section" aria-label="الخدمات المتاحة">
+            <div class="service-grid">
+                <button class="service-card" type="button" data-service="summarize" aria-pressed="false">
+                    <span class="service-icon icon-violet"><i class="fa-solid fa-align-right" aria-hidden="true"></i></span>
+                    <span class="service-title">التلخيص</span>
+                    <span class="service-description">لخّص النص أو المقالة بوضوح</span>
+                    <i class="fa-solid fa-arrow-left card-arrow" aria-hidden="true"></i>
+                </button>
+                <button class="service-card" type="button" data-service="text-tools" aria-pressed="false">
+                    <span class="service-icon icon-green"><i class="fa-solid fa-language" aria-hidden="true"></i></span>
+                    <span class="service-title">التصحيح والترجمة</span>
+                    <span class="service-description">صحح النص أو ترجمته أكاديمياً</span>
+                    <i class="fa-solid fa-arrow-left card-arrow" aria-hidden="true"></i>
+                </button>
+                <button class="service-card" type="button" data-service="ideas" aria-pressed="false">
+                    <span class="service-icon icon-amber"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i></span>
+                    <span class="service-title">أفكار ونشاطات</span>
+                    <span class="service-description">اكتشف أفكاراً جديدة وخططاً عملية</span>
+                    <i class="fa-solid fa-arrow-left card-arrow" aria-hidden="true"></i>
+                </button>
+                <button class="service-card" type="button" data-service="quiz" aria-pressed="false">
+                    <span class="service-icon icon-cyan"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+                    <span class="service-title">توليد أسئلة</span>
+                    <span class="service-description">اختر اختباراً تفاعلياً أو قائمة أسئلة كاملة</span>
+                    <i class="fa-solid fa-arrow-left card-arrow" aria-hidden="true"></i>
+                </button>
+                <button class="service-card" type="button" data-service="mindmap" aria-pressed="false">
+                    <span class="service-icon icon-violet"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+                    <span class="service-title">المخطط الذهني</span>
+                    <span class="service-description">اكتب الموضوع وأنشئ مخططاً قابلاً للتحرير</span>
+                    <i class="fa-solid fa-arrow-left card-arrow" aria-hidden="true"></i>
+                </button>
+                <button class="service-card" type="button" data-service="pdf" aria-pressed="false">
+                    <span class="service-icon icon-blue"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i></span>
+                    <span class="service-title">إنشاء PDF</span>
+                    <span class="service-description">جهّز محتواك ليكون قابلاً للمشاركة</span>
+                    <i class="fa-solid fa-arrow-left card-arrow" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <section class="ai-result" id="aiResult" aria-labelledby="aiResultTitle" hidden>
+            <div class="ai-result-heading">
+                <span class="ai-result-icon"><i class="fa-solid fa-sparkles" aria-hidden="true"></i></span>
+                <div>
+                    <h2 id="aiResultTitle">النتيجة</h2>
+                    <p class="ai-result-service" id="aiResultService"></p>
+                </div>
+                <div class="ai-result-actions" id="aiResultActions" hidden>
+                    <button class="result-action" id="copyResultButton" type="button">
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                        <span>نسخ</span>
+                    </button>
+                    <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+                    <button class="result-action" id="downloadResultButton" type="button">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        <span>تحميل</span>
+                    </button>
+                    <button class="result-action" id="downloadPdfButton" type="button">
+                        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                        <span>تحميل PDF</span>
+                    </button>
+                </div>
+            </div>
+            <div class="result-loading" id="resultLoading" role="status" aria-live="polite" hidden>
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <span>جاري التفكير...</span>
+            </div>
+            <div class="ai-result-content" id="result-box" dir="auto" hidden></div>
+        </section>
+    </main>
+
+    <form class="composer" id="composerForm">
+        <label class="sr-only" for="promptInput">اكتب طلبك أو النص الذي تريد معالجته</label>
+        <textarea id="promptInput" rows="1" placeholder="اكتب طلبك، أو الصق النص أو الموضوع..." dir="auto"></textarea>
+        <div class="composer-actions">
+            <div class="composer-tools">
+                <button class="icon-button attach-button" id="attachButton" type="button" aria-label="رفع ملف">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+                <input class="sr-only" id="fileInput" type="file" accept=".pdf,application/pdf">
+                <span class="file-name" id="fileName" aria-live="polite"></span>
+            </div>
+            <button class="send-button" type="submit" aria-label="إرسال">
+                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+            </button>
+        </div>
+        <p class="composer-status" id="composerStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <dialog class="app-modal" id="historyModal" aria-labelledby="historyModalTitle">
+        <div class="modal-heading">
+            <h2 id="historyModalTitle">سجل البحث</h2>
+            <button class="icon-button modal-close" type="button" data-close-modal aria-label="إغلاق">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <ol class="history-list" id="historyList"></ol>
+    </dialog>
+
+    <dialog class="app-modal" id="aboutModal" aria-labelledby="aboutModalTitle">
+        <div class="modal-heading">
+            <h2 id="aboutModalTitle">حول التطبيق</h2>
+            <button class="icon-button modal-close" type="button" data-close-modal aria-label="إغلاق">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <p class="about-copy">Digital هي أداة ذكاء اصطناعي أكاديمية، تم تطويرها كنشاط طلابي جامعي لمساعدة الطلاب في مختلف التخصصات على تلخيص النصوص، الترجمة، التصحيح اللغوي، وتوليد الأفكار. تهدف الأداة إلى تسهيل العملية التعليمية وتوفير الوقت والجهد.</p>
+        <p class="about-copy">قد تتم معالجة الطلب عبر خدمة خارجية. يرجى عدم إدخال معلومات شخصية أو حساسة.</p>
+    </dialog>
+
+    <dialog class="app-modal quiz-mode-modal" id="quizModeModal" aria-labelledby="quizModeModalTitle">
+        <div class="modal-heading">
+            <h2 id="quizModeModalTitle">كيف تريد الأسئلة؟</h2>
+            <button class="icon-button modal-close" type="button" data-close-modal aria-label="إغلاق">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <p class="quiz-mode-description">اختر طريقة إعداد الأسئلة وعرضها:</p>
+        <div class="quiz-mode-options">
+            <button class="quiz-mode-option" type="button" data-quiz-mode="interactive">
+                <span class="quiz-mode-option-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+                <span class="quiz-mode-option-copy">
+                    <strong>اختبار تفاعلي (سؤال تلو الآخر)</strong>
+                    <small>أجب عن كل سؤال واحصل على تصحيح فوري.</small>
+                </span>
+                <i class="fa-solid fa-arrow-left quiz-mode-option-arrow" aria-hidden="true"></i>
+            </button>
+            <button class="quiz-mode-option" type="button" data-quiz-mode="text">
+                <span class="quiz-mode-option-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+                <span class="quiz-mode-option-copy">
+                    <strong>قائمة نصية (كل الأسئلة دفعة واحدة)</strong>
+                    <small>اعرض حتى 20 سؤالاً مع الإجابات الصحيحة في قائمة واحدة.</small>
+                </span>
+                <i class="fa-solid fa-arrow-left quiz-mode-option-arrow" aria-hidden="true"></i>
+            </button>
+        </div>
+        <button class="result-action quiz-mode-cancel" type="button" data-close-modal>إلغاء</button>
+    </dialog>
+
+    <dialog class="app-modal quiz-mode-modal" id="textTaskModal" aria-labelledby="textTaskModalTitle">
+        <div class="modal-heading">
+            <h2 id="textTaskModalTitle">اختر المهمة</h2>
+            <button class="icon-button modal-close" type="button" data-close-modal aria-label="إغلاق">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <p class="quiz-mode-description">اختر المهمة التي تريد تطبيقها على النص أو ملف PDF:</p>
+        <div class="quiz-mode-options">
+            <button class="quiz-mode-option" type="button" data-text-task="correct">
+                <span class="quiz-mode-option-icon"><i class="fa-solid fa-spell-check" aria-hidden="true"></i></span>
+                <span class="quiz-mode-option-copy">
+                    <strong>تصحيح لغوي</strong>
+                    <small>تصحيح الأخطاء مع الحفاظ على معنى النص.</small>
+                </span>
+                <i class="fa-solid fa-arrow-left quiz-mode-option-arrow" aria-hidden="true"></i>
+            </button>
+            <button class="quiz-mode-option" type="button" data-text-task="translate">
+                <span class="quiz-mode-option-icon"><i class="fa-solid fa-language" aria-hidden="true"></i></span>
+                <span class="quiz-mode-option-copy">
+                    <strong>ترجمة أكاديمية</strong>
+                    <small>ترجمة النص أو PDF إلى الإنجليزية بدقة أكاديمية.</small>
+                </span>
+                <i class="fa-solid fa-arrow-left quiz-mode-option-arrow" aria-hidden="true"></i>
+            </button>
+        </div>
+        <button class="result-action quiz-mode-cancel" type="button" data-close-modal>إلغاء</button>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.3.0/lib/marked.umd.js" defer></script>
+    <script src="{{ url_for('static', path='js/main.js') }}?v=32" defer></script>
+</body>
+</html>

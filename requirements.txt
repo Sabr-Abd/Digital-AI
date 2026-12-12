@@ -1,0 +1,11 @@
+fastapi
+fpdf2
+groq
+openai
+img2pdf
+pypdf
+pypdfium2
+python-dotenv
+python-multipart
+uharfbuzz
+uvicorn
